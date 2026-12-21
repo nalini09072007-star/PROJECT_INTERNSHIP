@@ -1,0 +1,7 @@
+Total Sales = SUM(SalesData[Sales])
+Total Profit = SUM(SalesData[Profit])
+Total Orders = DISTINCTCOUNT(SalesData[Order ID])
+Total Quantity = SUM(SalesData[Quantity])
+Average Sales = AVERAGE(SalesData[Sales])
+Top 5 Product Sales = VAR ProductRank = RANKX(ALL(SalesData[Product]), [Total Sales], , DESC, DENSE) RETURN IF(ProductRank <= 5, [Total Sales])
+Profit Margin = DIVIDE([Total Profit], [Total Sales])
